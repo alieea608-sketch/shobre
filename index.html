@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>شبر | دفتر الأقساط</title>
+<meta name="claude:search" content="شبر: دفتر أقساط عربي لتاجر يبيع بالتقسيط: يسجل العميل والمبلغ والمبلغ بعد التحميل والمقدم وعدد الأشهر، ويحسب القسط كل 30 يوماً، ويعرض المدفوع والمتبقي والمتأخر لكل عميل، ويصدر وصل استلام وكشف حساب وتقريراً شهرياً. Installment sales ledger, payment schedule tracker.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Lalezar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="شعار شبر"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe9ae"/><stop offset=".55" stop-color="#e0ac45"/><stop offset="1" stop-color="#b9781f"/></linearGradient></defs><circle cx="32" cy="32" r="31" fill="#10173d"/><circle cx="32" cy="32" r="26" fill="none" stroke="#ffffff30" stroke-width="4" pathLength="120" stroke-dasharray="7 3"/><circle cx="32" cy="32" r="26" fill="none" stroke="url(#g)" stroke-width="4" pathLength="120" stroke-dasharray="7 3 7 3 7 3 7 3 7 3 7 3 7 3 7 3 7 33" transform="rotate(-90 32 32)"/><circle cx="32" cy="32" r="20" fill="url(#g)"/><text x="32" y="39" text-anchor="middle" direction="rtl" font-family="Lalezar,Cairo,sans-serif" font-size="27" fill="#10173d">ش</text></svg>
+  <div><h1>شبر</h1></div></div>
+  <div class="hd"><button id="eye" type="button"></button><button id="thm" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 119.5 4a7 7 0 0010.5 10.500z"/></svg></button><button id="repb" aria-label="التقرير" title="التقرير"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V5M17 16v-8"/></svg></button></div>
+</div></header>
+<div class="wrap">
+<section id="sum" class="sum"></section>
+<section id="due" class="card" hidden></section>
+<details class="card" id="addbox" open>
+  <summary>＋ بيع جديد بالتقسيط</summary>
+  <fieldset><legend><i>1</i>العميل</legend><div class="form"><label class="">اسم العميل<input id="n" autocomplete="off" placeholder="الاسم الكامل"></label><label class="">رقم الهاتف (اختياري)<input id="ph" type="tel" inputmode="tel" placeholder="07xxxxxxxxx"></label><label class="wide">المادة المباعة<input id="it" autocomplete="off" placeholder="مثال: ثلاجة"></label></div></fieldset><fieldset><legend><i>2</i>المبلغ بالدينار</legend><div class="form"><label class="">السعر النقدي<input id="pr" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="">المبلغ بعد التحميل<input id="tl" type="number" min="0" step="any" inputmode="decimal" placeholder="0"></label><label class="wide">المقدّم المدفوع الآن<input id="dw" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0"></label></div></fieldset><fieldset><legend><i>3</i>الأقساط</legend><div class="form"><label class="wide">عدد الأشهر<input id="mo" type="number" min="1" max="120" step="1" inputmode="numeric" value="6"></label><div class="quick wide"><button type="button" data-mo="3">3</button><button type="button" data-mo="6">6</button><button type="button" data-mo="10">10</button><button type="button" data-mo="12">12</button><button type="button" data-mo="18">18</button><button type="button" data-mo="24">24</button></div><label class="">تاريخ البيع<input id="dt" type="date"></label><label class="">يوم ثابت (اختياري)<input id="fd" type="number" min="1" max="28" step="1" inputmode="numeric" placeholder="كل 30 يوماً"></label></div></fieldset>
+  <p id="warn" class="err" role="alert"></p>
+  <p id="pv" class="pv"></p><p id="err" class="err"></p>
+  <button id="save" class="pri">حفظ البيع</button>
+</details>
+<div class="bar">
+  <input id="q" type="search" placeholder="ابحث بالاسم أو الهاتف أو المادة" aria-label="بحث">
+  <div class="chips"><button data-f="all" class="on">الكل</button><button data-f="late">متأخر</button><button data-f="done">مسدَّد</button></div>
+</div>
+<select id="srt" aria-label="ترتيب العملاء"><option value="new">ترتيب: الأحدث</option><option value="late">الأكثر تأخراً</option><option value="debt">الأكبر ديناً</option><option value="next">الأقرب موعداً</option></select>
+<div id="list"></div>
+</div>
+<nav id="tabs" aria-label="التنقل"><button data-go="home"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/></svg></span>الرئيسية</button><button data-go="new"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>بيع جديد</button><button data-go="rep"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V5M17 16v-8"/></svg></span>التقرير</button></nav>
+<div id="undobar" hidden><span></span><button type="button">تراجع</button></div><div id="toast" role="status"></div>
+<dialog id="doc"><div id="docb"></div>
+  <div class="noprint"><input id="shop" placeholder="اسم المحل (يظهر في الوصل والكشف)" aria-label="اسم المحل">
+  <input id="sphone" type="tel" placeholder="هاتف المحل" aria-label="هاتف المحل"><input id="addr" placeholder="عنوان المحل" aria-label="عنوان المحل"><label>شعار المحل<input id="logo" type="file" accept="image/*"></label><button id="nologo">إزالة الشعار</button>
+  <div class="acts"><button id="docp" class="pri">طباعة / PDF</button><button id="docc">نسخ كنص</button><button id="docx">إغلاق</button></div><p id="docm"></p></div>
+</dialog>
+<dialog id="rep">
+  <h3 style="margin-top:0">التقرير الشهري</h3>
+  <input type="month" id="rm" aria-label="الشهر"><div id="rb"></div>
+  <p id="xlsm" class="err"></p><div class="acts"><button id="xls" class="pri">تصدير إلى إكسل</button><button id="repx">إغلاق</button></div>
+</dialog>
+<dialog id="ed"><h3 style="margin-top:0">تعديل البيع</h3><div class="form"><label>اسم العميل<input id="e_name" type="text"></label><label>الهاتف<input id="e_phone" type="tel"></label><label>المادة<input id="e_item" type="text"></label><label>المبلغ (السعر النقدي)<input id="e_price" type="number"></label><label>المبلغ بعد التحميل<input id="e_total" type="number"></label><label>المقدّم<input id="e_down" type="number"></label><label>عدد الأشهر<input id="e_months" type="number"></label><label>يوم ثابت (اختياري)<input id="e_fd" type="number"></label><label>تاريخ البيع<input id="e_date" type="date"></label></div><p id="e_err" class="err"></p><div class="acts"><button id="e_ok" class="pri">حفظ التعديل</button><button id="e_x">إلغاء</button></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
